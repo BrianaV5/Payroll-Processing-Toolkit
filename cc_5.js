@@ -1,4 +1,4 @@
-//step 2
+//step 2 employee array
 const employees = [
     {
         name: "Joe Smith",
@@ -26,8 +26,8 @@ const employees = [
         hoursWorked: 30
     }
 ];
-//console.log(employees);
-//step 3
+//test console.log(employees);
+//step 3 Calculate basePay with max 40 hours 
 function calculateBasePay(rate, hours){
     if (hours > 40) {
         hours = 40;
@@ -35,7 +35,7 @@ function calculateBasePay(rate, hours){
     return rate * hours;
 }
 
-//step 4 
+//step 4 Calculate overtimePay for hours that exceed 40
 function calculateOvertimePay(rate, hours) {
     if (hours > 40) {
         let overtimeHours = hours - 40;
@@ -44,14 +44,14 @@ function calculateOvertimePay(rate, hours) {
         return 0;
     }
 }
-//step 5 
+//step 5 Calculate taxes and netPay
 function calculateTaxes(grossPay) {
         let taxes = grossPay * 0.15;
         let netPay = grossPay - taxes;//per rubric this step must include net pay 
         return netPay; 
     }
 
-//step 6
+//step 6 Process payroll for employees using functions
 function processPayroll(employee) {
     let basePay = calculateBasePay(employee.hourlyRate, employee.hoursWorked);
     let overtimePay = calculateOvertimePay(employee.hourlyRate, employee.hoursWorked);
@@ -65,7 +65,7 @@ function processPayroll(employee) {
         netPay: netPay
     };
 }
-//step 7 
+//step 7 Loop through all employees
 for (let employee of employees) {
     console.log(processPayroll(employee));
 }
